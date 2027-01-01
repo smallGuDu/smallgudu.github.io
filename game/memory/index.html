@@ -72,64 +72,7 @@
     <div class="btns"><button class="action" id="restart">再来一局</button></div>
     <p class="hint">一次翻两张，相同就留下。尽量用更少步数通关～</p>
   </div>
-<script>
-(() => {
-  const ICONS = ['🌸','⭐','🌙','🍓','🐱','🎵','☁️','🔥'];
-  const board = document.getElementById('board');
-  const movesEl = document.getElementById('moves');
-  const pairsEl = document.getElementById('pairs');
-  const winEl = document.getElementById('win');
-  let cards, lock, first, moves, matched;
-
-  function shuffle(arr) {
-    for (let i=arr.length-1;i>0;i--) {
-      const j = Math.floor(Math.random()*(i+1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }
-
-  function reset() {
-    const deck = shuffle([...ICONS, ...ICONS]).map((icon, id) => ({icon, id, flipped:false, matched:false}));
-    cards = deck; lock = false; first = null; moves = 0; matched = 0;
-    movesEl.textContent = '0'; pairsEl.textContent = '0/8'; winEl.classList.remove('show');
-    board.innerHTML = '';
-    cards.forEach((card, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'card';
-      btn.setAttribute('aria-label', '翻牌');
-      btn.innerHTML = `<div class="inner"><div class="face front">?</div><div class="face back">${card.icon}</div></div>`;
-      btn.addEventListener('click', () => flip(idx, btn));
-      board.appendChild(btn);
-    });
-  }
-
-  function flip(idx, btn) {
-    const card = cards[idx];
-    if (lock || card.flipped || card.matched) return;
-    card.flipped = true; btn.classList.add('flipped');
-    if (!first) { first = {idx, btn}; return; }
-    moves++; movesEl.textContent = moves; lock = true;
-    const a = cards[first.idx], b = card;
-    if (a.icon === b.icon) {
-      a.matched = b.matched = true;
-      first.btn.classList.add('matched'); btn.classList.add('matched');
-      matched++; pairsEl.textContent = `${matched}/8`;
-      first = null; lock = false;
-      if (matched === 8) winEl.classList.add('show');
-    } else {
-      setTimeout(() => {
-        a.flipped = b.flipped = false;
-        first.btn.classList.remove('flipped');
-        btn.classList.remove('flipped');
-        first = null; lock = false;
-      }, 650);
-    }
-  }
-
-  document.getElementById('restart').onclick = reset;
-  reset();
-})();
+<script>(()=>{const ICONS=["\u{1F338}","\u2B50","\u{1F319}","\u{1F353}","\u{1F431}","\u{1F3B5}","\u2601\uFE0F","\u{1F525}"],board=document.getElementById("board"),movesEl=document.getElementById("moves"),pairsEl=document.getElementById("pairs"),winEl=document.getElementById("win");let cards,lock,first,moves,matched;function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}function reset(){cards=shuffle([...ICONS,...ICONS]).map((icon,id)=>({icon,id,flipped:!1,matched:!1})),lock=!1,first=null,moves=0,matched=0,movesEl.textContent="0",pairsEl.textContent="0/8",winEl.classList.remove("show"),board.innerHTML="",cards.forEach((card,idx)=>{const btn=document.createElement("button");btn.className="card",btn.setAttribute("aria-label","\u7FFB\u724C"),btn.innerHTML=`<div class="inner"><div class="face front">?</div><div class="face back">${card.icon}</div></div>`,btn.addEventListener("click",()=>flip(idx,btn)),board.appendChild(btn)})}function flip(idx,btn){const card=cards[idx];if(lock||card.flipped||card.matched)return;if(card.flipped=!0,btn.classList.add("flipped"),!first){first={idx,btn};return}moves++,movesEl.textContent=moves,lock=!0;const a=cards[first.idx],b=card;a.icon===b.icon?(a.matched=b.matched=!0,first.btn.classList.add("matched"),btn.classList.add("matched"),matched++,pairsEl.textContent=`${matched}/8`,first=null,lock=!1,matched===8&&winEl.classList.add("show")):setTimeout(()=>{a.flipped=b.flipped=!1,first.btn.classList.remove("flipped"),btn.classList.remove("flipped"),first=null,lock=!1},650)}document.getElementById("restart").onclick=reset,reset()})();
 </script>
 </body>
 </html>
