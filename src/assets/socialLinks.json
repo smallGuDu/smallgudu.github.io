@@ -1,0 +1,20 @@
+[
+  {
+    "name": "GitHub",
+    "icon": "/images/icon/github.png",
+    "tip": "去 GitHub 看看",
+    "url": "https://github.com/smallGuDu"
+  },
+  {
+    "name": "BiliBili",
+    "icon": "/images/icon/bilibili.png",
+    "tip": "(゜-゜)つロ 干杯 ~",
+    "url": "https://space.bilibili.com/1496054034"
+  },
+  {
+    "name": "QQ",
+    "icon": "/images/icon/qq.png",
+    "tip": "点此加 Q",
+    "url": "https://qm.qq.com/q/PC2gmFKYyO"
+  }
+]

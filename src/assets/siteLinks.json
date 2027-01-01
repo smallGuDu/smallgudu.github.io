@@ -1,0 +1,32 @@
+[
+  {
+    "icon": "Blog",
+    "name": "博客",
+    "link": "https://blog.soliar.top"
+  },
+  {
+    "icon": "Compass",
+    "name": "资源导航",
+    "link": "https://dh.soliar.top"
+  },
+  {
+    "icon": "Fire",
+    "name": "小游戏",
+    "link": "/game/"
+  },
+  {
+    "icon": "CompactDisc",
+    "name": "音乐下载",
+    "link": "/musicdownload.html"
+  },
+  {
+    "icon": "Book",
+    "name": "旧版小站",
+    "link": "/smallGuDu%E3%81%AE%E5%B0%8F%E7%AB%99/"
+  },
+  {
+    "icon": "Cloud",
+    "name": "GitHub",
+    "link": "https://github.com/smallGuDu"
+  }
+]
