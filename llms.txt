@@ -1,9 +1,0 @@
-﻿# Soliar の 小站
-> Soliar 的个人小站 —— 二次元、游戏与折腾记录。基于 Astro 与 Firefly 主题构建。
-
-## Key Pages
-- [主页](https://www.soliar.top/)
-- [归档](https://www.soliar.top/archive/)
-- [关于我](https://www.soliar.top/about/)
-
-## Recent Posts
