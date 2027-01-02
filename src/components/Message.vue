@@ -87,15 +87,7 @@ watch(
     max-width: 460px;
     .logo-img {
       border-radius: 50%;
-      width: 112px;
-      border: 2px solid rgb(255 255 255 / 55%);
-      box-shadow:
-        0 14px 36px rgb(0 0 0 / 38%),
-        0 0 0 6px rgb(139 124 246 / 18%);
-      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-      &:hover {
-        transform: rotate(-4deg) scale(1.04);
-      }
+      width: 120px;
     }
     .name {
       width: 100%;
@@ -104,13 +96,7 @@ watch(
       font-family: "Pacifico-Regular";
 
       .bg {
-        font-size: 3.9rem;
-        background: linear-gradient(120deg, #fff 15%, var(--accent-2) 60%, var(--accent-1) 95%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 6px 18px rgb(0 0 0 / 35%));
+        font-size: 4.2rem;
       }
 
       .sm {
@@ -139,29 +125,18 @@ watch(
   }
 
   .description {
-    padding: 1.15rem 1.25rem;
+    padding: 1rem;
     margin-top: 3.5rem;
     max-width: 460px;
     animation: fade 0.5s;
-    border-radius: 18px;
-    background: linear-gradient(160deg, rgb(255 255 255 / 12%), rgb(255 255 255 / 4%));
-    border: 1px solid rgb(255 255 255 / 16%);
-    box-shadow: 0 14px 40px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(255 255 255 / 14%);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
 
     .content {
       display: flex;
       justify-content: space-between;
 
-      .xicon {
-        color: var(--accent-2);
-        opacity: 0.9;
-      }
-
       .text {
-        margin: 0.55rem 1rem;
-        line-height: 1.9rem;
+        margin: 0.75rem 1rem;
+        line-height: 2rem;
         margin-right: auto;
         transition: opacity 0.2s;
 
