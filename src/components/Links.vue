@@ -94,10 +94,18 @@ onMounted(() => {
     display: flex;
     align-items: center;
     animation: fade 0.5s;
+    &::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--accent-2), var(--accent-1));
+    }
     .title {
-      margin-left: 8px;
-      font-size: 1.15rem;
-      text-shadow: 0 0 5px #00000050;
+      margin-left: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
     }
   }
   .swiper {
@@ -142,20 +150,45 @@ onMounted(() => {
       justify-content: center;
       padding: 0 10px;
       animation: fade 0.5s;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgb(255 255 255 / 12%), rgb(255 255 255 / 4%));
+      border: 1px solid rgb(255 255 255 / 14%);
+      box-shadow: 0 10px 28px rgb(0 0 0 / 20%), inset 0 1px 0 rgb(255 255 255 / 12%);
+      transition:
+        transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.32s,
+        border-color 0.32s;
+
+      .xicon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        background: linear-gradient(135deg, rgb(139 124 246 / 45%), rgb(70 211 196 / 35%));
+        border: 1px solid rgb(255 255 255 / 20%);
+        transition: transform 0.32s;
+      }
 
       &:hover {
-        transform: scale(1.02);
-        background: rgb(0 0 0 / 40%);
-        transition: 0.3s;
+        transform: translateY(-3px);
+        border-color: rgb(255 255 255 / 28%);
+        box-shadow: 0 18px 40px rgb(0 0 0 / 28%), inset 0 1px 0 rgb(255 255 255 / 20%);
+
+        .xicon {
+          transform: scale(1.08) rotate(-4deg);
+        }
       }
 
       &:active {
-        transform: scale(1);
+        transform: translateY(-1px);
       }
 
       .name {
-        font-size: 1.1rem;
-        margin-left: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        margin-left: 10px;
       }
       @media (min-width: 720px) and (max-width: 820px) {
         .name {

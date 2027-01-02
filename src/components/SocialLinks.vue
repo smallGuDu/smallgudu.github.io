@@ -26,16 +26,20 @@ const socialTip = ref("通过这里联系我吧");
 
 <style lang="scss" scoped>
 .social {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   max-width: 460px;
   width: 100%;
-  height: 42px;
-  background-color: transparent;
-  border-radius: 6px;
-  backdrop-filter: blur(0);
+  height: 48px;
+  padding: 0 6px;
+  background: linear-gradient(160deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 4%));
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 16px;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 20%);
   animation: fade 0.5s;
   transition:
     background-color 0.3s,
@@ -59,10 +63,15 @@ const socialTip = ref("通过这里联系我吧");
     a {
       display: inherit;
       .icon {
-        margin: 0 12px;
-        transition: transform 0.3s;
+        margin: 0 10px;
+        padding: 6px;
+        border-radius: 50%;
+        transition:
+          transform 0.3s,
+          background-color 0.3s;
         &:hover {
-          transform: scale(1.1);
+          transform: translateY(-2px) scale(1.08);
+          background-color: rgb(255 255 255 / 14%);
         }
         &:active {
           transform: scale(1);
@@ -77,8 +86,7 @@ const socialTip = ref("通过这里联系我吧");
   }
   @media (min-width: 768px) {
     &:hover {
-      background-color: #00000040;
-      backdrop-filter: blur(5px);
+      background-color: rgb(255 255 255 / 6%);
       .tip {
         display: block;
       }

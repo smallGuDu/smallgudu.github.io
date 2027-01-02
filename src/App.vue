@@ -137,7 +137,20 @@ onBeforeUnmount(() => {
   transition: transform 0.3s;
   animation: fade-blur-main-in 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
   animation-delay: 0.5s;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(55% 45% at 12% 18%, rgb(139 124 246 / 30%), transparent 60%),
+      radial-gradient(50% 42% at 88% 78%, rgb(70 211 196 / 22%), transparent 62%);
+    animation: glow-float 14s ease-in-out infinite alternate;
+  }
   .container {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100vh;
     margin: 0 auto;
@@ -178,6 +191,8 @@ onBeforeUnmount(() => {
     background: rgb(0 0 0 / 20%);
     backdrop-filter: blur(10px);
     border-radius: 6px;
+    border: 1px solid rgb(255 255 255 / 16%);
+    z-index: 2;
     transition: transform 0.3s;
     animation: fade 0.5s;
     &:active {
@@ -243,6 +258,15 @@ onBeforeUnmount(() => {
     @media (min-height: 721px) {
       overflow-y: hidden;
     }
+  }
+}
+
+@keyframes glow-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -2%, 0) scale(1.06);
   }
 }
 </style>
